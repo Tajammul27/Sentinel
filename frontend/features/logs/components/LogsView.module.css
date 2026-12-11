@@ -1,0 +1,141 @@
+.container {
+    min-height: 100vh;
+    padding: 36px;
+    background: #09090f;
+    color: #f4f4f5;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 20px;
+}
+
+.title {
+    font-size: 30px;
+    font-weight: 650;
+    letter-spacing: -0.8px;
+    color: #fafafa;
+}
+
+.subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #92929f;
+}
+
+.refreshButton {
+    padding: 10px 18px;
+    border: 1px solid #343044;
+    border-radius: 9px;
+    background: #171522;
+    color: #d4c8ff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.refreshButton:hover {
+    background: #241d38;
+    border-color: #7653d6;
+    color: #ffffff;
+}
+
+.error {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 9px;
+    background: rgba(127, 29, 29, 0.12);
+    color: #fca5a5;
+    font-size: 13px;
+}
+
+.status {
+    padding: 55px 20px;
+    border: 1px solid #252331;
+    border-radius: 12px;
+    background: #101019;
+    color: #92929f;
+    text-align: center;
+    font-size: 14px;
+}
+
+.tableContainer {
+    overflow-x: auto;
+    border: 1px solid #252331;
+    border-radius: 12px;
+    background: #101019;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tableHead {
+    background: #15141f;
+}
+
+.tableCell {
+    padding: 17px 20px;
+    border-bottom: 1px solid #252331;
+    font-size: 13px;
+}
+
+.tableHead .tableCell {
+    color: #92929f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tableRow {
+    transition: background 0.15s ease;
+}
+
+.tableRow:hover {
+    background: #181724;
+}
+
+.tableRow:last-child .tableCell {
+    border-bottom: none;
+}
+
+.timestamp {
+    color: #92929f;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.level {
+    color: #c4b5fd;
+    font-weight: 650;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 22px 16px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .title {
+        font-size: 25px;
+    }
+
+    .tableCell {
+        padding: 14px;
+    }
+}

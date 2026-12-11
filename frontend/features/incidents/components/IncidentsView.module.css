@@ -1,0 +1,109 @@
+.container {
+    min-height: 100vh;
+    padding: 40px;
+    background: #09090b;
+    color: #f4f4f5;
+}
+
+.header {
+    margin-bottom: 36px;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.header p {
+    margin-top: 8px;
+    color: #a1a1aa;
+}
+
+.formSection,
+.incidentsSection {
+    padding: 24px;
+    margin-bottom: 28px;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    background: #111114;
+}
+
+.formSection h2,
+.incidentsSection h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 600px;
+}
+
+.form input,
+.form textarea,
+.form select,
+.incidentCard select {
+    padding: 12px 14px;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    background: #18181b;
+    color: #f4f4f5;
+    outline: none;
+}
+
+.form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #7c3aed;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form button:hover {
+    background: #6d28d9;
+}
+
+.incidentCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    margin-top: 14px;
+    border: 1px solid #27272a;
+    border-radius: 10px;
+    background: #18181b;
+}
+
+.incidentCard h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.incidentCard p {
+    margin-top: 6px;
+    color: #a1a1aa;
+}
+
+.metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #a1a1aa;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.empty {
+    color: #71717a;
+}

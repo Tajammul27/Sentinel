@@ -1,0 +1,156 @@
+.container {
+    min-height: 100vh;
+    padding: 36px;
+    background: #09090f;
+    color: #f4f4f5;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.header p,
+.section p {
+    color: #9292a5;
+}
+
+.eyebrow {
+    color: #8b7cff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.header button,
+.form button,
+.row button {
+    background: #7563f7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.summary div,
+.section {
+    background: #11111b;
+    border: 1px solid #252536;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.summary span {
+    display: block;
+    color: #9292a5;
+}
+
+.summary strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.section {
+    margin-bottom: 24px;
+}
+
+.section h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 1fr 1fr auto;
+    gap: 12px;
+}
+
+.form input,
+.form select {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #303044;
+    border-radius: 7px;
+    background: #09090f;
+    color: #f4f4f5;
+}
+
+.form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 0;
+    border-bottom: 1px solid #252536;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
+.row p {
+    margin: 7px 0;
+}
+
+.row span {
+    color: #a99cff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.row button {
+    margin-left: 12px;
+}
+
+.error {
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #35151b;
+    color: #ff929d;
+    border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+    .form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        padding: 20px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
