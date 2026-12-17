@@ -1,183 +1,148 @@
-# Sentinel — Application Performance Monitoring Platform
+# Sentinel
 
-Sentinel is a full-stack application performance monitoring (APM) and observability platform designed to collect, process, and visualize application telemetry.
+**A Full-Stack Application Performance Monitoring and Observability Platform**
 
-It provides centralized log management, metric monitoring, distributed trace collection, alerting, and incident management through a unified dashboard.
+Sentinel is an observability platform designed to help developers monitor application health, investigate performance issues, track distributed requests, and manage incidents through a centralized dashboard.
+
+It brings together logs, metrics, distributed tracing, real-time monitoring, alerting, and incident management in one platform.
+
+## Screenshots
+
+### Dashboard
+![Sentinel Dashboard](docs/screenshots/dashboard.png)
+
+### Logs
+![Logs Monitoring](docs/screenshots/logs.png)
+
+### Metrics
+![Metrics Monitoring](docs/screenshots/metrics.png)
+
+### Distributed Tracing
+![Distributed Tracing](docs/screenshots/traces.png)
+
+### Incident Management
+![Incident Management](docs/screenshots/incidents.png)
 
 ## Features
 
-### Authentication & Project Management
-- User registration and login.
-- JWT-based authentication.
-- Argon2 password hashing.
-- Project creation and management.
-- Project-scoped API keys.
-- API key generation, validation, and revocation.
+### Log Monitoring
+- Centralized application log ingestion.
+- Log inspection and error investigation.
+- Structured visibility into application events.
 
-### Telemetry Ingestion
-- Log ingestion and retrieval.
-- Metric ingestion and retrieval.
-- Distributed trace and span ingestion.
-- Secure ingestion using project API keys.
-- Python SDK for sending telemetry.
+### Metrics Monitoring
+- Application metrics ingestion and visualization.
+- Interactive performance dashboards.
+- Monitoring of application behaviour over time.
 
-### Monitoring & Analytics
-- Centralized monitoring dashboard.
-- Total logs, metrics, and traces.
-- Error statistics.
-- Recent application activity.
-- 24-hour metric timeseries.
-- Hourly metric aggregation.
+### Distributed Tracing
+- Trace and span ingestion.
+- Distributed request inspection.
+- Visibility into request execution across application components.
 
-### Alerting
-- Custom metric-based alert rules.
-- Configurable comparison operators and thresholds.
-- Severity levels.
-- Automatic alert triggering during metric ingestion.
-- Alert resolution.
+### Real-Time Monitoring
+- Live observability dashboard updates.
+- Centralized monitoring of incoming telemetry.
+
+### Alert Management
+- Alert configuration and management.
+- Visibility into conditions requiring attention.
 
 ### Incident Management
-- Incident creation and management.
-- Incident status tracking.
-- Investigation workflow.
+- Incident tracking and lifecycle management.
+- Incident status updates.
+- Incident resolution workflow.
+
+### Python SDK
+- Dedicated Python SDK for application telemetry ingestion.
+- API-key-based authentication.
+- Simplified interfaces for sending logs, metrics, and traces.
+
+## Architecture
+
+Sentinel uses a frontend-backend architecture with separate storage and infrastructure components.
+
+```text
+ Applications
+      |
+      v
+ Sentinel Python SDK
+      |
+      v
+ FastAPI Backend
+      |
+      +-------------------+
+      |         |         |
+      v         v         v
+ PostgreSQL  ClickHouse  Redis
+      |         |         |
+      +---------+---------+
+                |
+                v
+         Next.js Frontend
+                |
+                v
+       Observability Dashboard
+```
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
 | Frontend | Next.js, React, TypeScript |
-| Styling | Tailwind CSS, CSS Modules |
+| Styling | Tailwind CSS |
+| Data Visualization | Recharts |
 | Backend | Python, FastAPI |
-| Authentication | JWT, Argon2 |
-| ORM | SQLAlchemy |
-| Database | PostgreSQL |
-| Telemetry Storage | ClickHouse |
-| Caching / Messaging Infrastructure | Redis |
-| Database Migrations | Alembic |
+| Relational Database | PostgreSQL |
+| Analytics Database | ClickHouse |
+| Cache / Infrastructure | Redis |
+| Containerization | Docker |
 | SDK | Python, HTTPX |
-| Containerization | Docker, Docker Compose |
-
-flowchart TD
-    U[User] --> FE[Next.js Frontend]
-    FE --> API[FastAPI Backend]
-
-    SDK[Python SDK] -->|API Key| API
-
-    API -->|Users, Projects, API Keys| PG[(PostgreSQL)]
-    API -->|Logs, Metrics, Traces| CH[(ClickHouse)]
-
-    API --> AR[Alert Evaluation]
-    AR --> AL[(Alerts)]
-
-    API --> IM[Incident Management]
-    IM --> PG
-
-    subgraph Docker Compose
-        API
-        PG
-        CH
-        R[(Redis)]
-    end
 
 ## Project Structure
 
-
+```text
 Sentinel/
-│
 ├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── database/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   └── main.py
-│   │
-│   ├── migrations/
-│   ├── alembic/
-│   ├── alembic.ini
-│   ├── Dockerfile
-│   └── .env
-│
 ├── frontend/
-│   ├── app/
-│   ├── features/
-│   ├── components/
-│   └── lib/
-│
-├── python-sdk/
-│   ├── sentinel_sdk/
-│   ├── pyproject.toml
-│   ├── README.md
-│   └── test_sdk.py
-│
-└── docker-compose.yml
+├── sdk/
+├── docker-compose.yml
+└── README.md
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-Install:
-
+- Git
 - Docker Desktop
 - Node.js and npm
-- Git
-- Python 3.10 or newer for the Python SDK
+- Python
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Tajammul27/Sentinel.git
 cd Sentinel
 ```
 
 ### 2. Configure Environment Variables
 
-Create `backend/.env`:
+Configure the required environment variables for the backend and frontend before starting the application.
 
-```env
-DATABASE_URL=postgresql+psycopg://sentinel:YOUR_PASSWORD@localhost:5434/sentinel
-```
+Keep credentials and API keys out of version control.
 
-Use your own secure credentials for non-development deployments.
-
-Docker Compose supplies the backend container with its internal PostgreSQL connection string, overriding the local connection value above.
-
-### 3. Start Backend Infrastructure
-
-From the project root:
+### 3. Start Backend Services
 
 ```bash
-docker compose up --build -d
+docker compose up -d
 ```
 
-This starts:
+This starts the services configured in Docker Compose.
 
-- FastAPI backend
-- PostgreSQL
-- ClickHouse
-- Redis
+### 4. Start the Frontend
 
-### 4. Run Database Migrations
-
-```bash
-docker compose exec backend alembic upgrade head
-```
-
-### 5. Access the Backend
-
-FastAPI:
-
-`http://localhost:8001`
-
-Interactive API documentation:
-
-`http://localhost:8001/docs`
-
-### 6. Start the Frontend
-
-Open another terminal:
+Open a separate terminal:
 
 ```bash
 cd frontend
@@ -185,119 +150,32 @@ npm install
 npm run dev
 ```
 
-Open:
+Open the application at:
 
-`http://localhost:3000`
-
-### 7. Set Up the Python SDK
-
-Open another terminal:
-
-```bash
-cd python-sdk
-python -m venv .venv
+```text
+http://localhost:3000
 ```
 
-Activate the environment on Windows:
+## Engineering Highlights
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+- Designed a centralized observability platform for application monitoring.
+- Separated relational application data from analytical telemetry storage.
+- Integrated PostgreSQL, ClickHouse, and Redis.
+- Implemented distributed tracing and telemetry ingestion.
+- Built real-time monitoring capabilities.
+- Implemented alert and incident management workflows.
+- Developed and integration-tested a Python SDK for authenticated telemetry ingestion.
+- Containerized backend infrastructure using Docker.
 
-Install the SDK:
+## Future Improvements
 
-```bash
-python -m pip install -e .
-```
+- Expand observability integrations.
+- Extend alerting and notification capabilities.
+- Improve trace analysis and performance diagnostics.
+- Expand SDK capabilities and documentation.
 
-Configure your project API key:
+## Author
 
-```powershell
-$env:SENTINEL_API_KEY="YOUR_API_KEY"
-```
+**Tajammul**
 
-Run the SDK integration test:
-
-```bash
-python test_sdk.py
-```
-
-## API Authentication
-
-Sentinel uses two authentication mechanisms:
-
-**JWT Authentication**
-
-Used for authenticated dashboard operations, project management, and telemetry retrieval.
-
-**Project API Keys**
-
-Used by applications and SDK clients to submit telemetry.
-
-API keys are hashed before being stored in PostgreSQL. Revoked keys are rejected during ingestion authentication.
-
-## Data Storage
-
-**PostgreSQL**
-
-Stores application users, projects, API keys, alert rules, alerts, and incidents.
-
-**ClickHouse**
-
-Stores high-volume telemetry data, including logs, metrics, and distributed traces.
-
-**Redis**
-
-Provides the infrastructure for caching and messaging-related functionality.
-
-## Development
-
-Start the Docker services:
-
-```bash
-docker compose up -d
-```
-
-View backend logs:
-
-```bash
-docker compose logs -f backend
-```
-
-Stop services:
-
-```bash
-docker compose down
-```
-
-Apply new database migrations:
-
-```bash
-docker compose exec backend alembic upgrade head
-```
-
-## Security Considerations
-
-- Passwords are hashed using Argon2.
-- Dashboard endpoints use JWT authentication.
-- Project ownership is verified for protected operations.
-- API keys are stored as SHA-256 hashes.
-- Revoked API keys cannot authenticate telemetry ingestion.
-- Development credentials should be replaced before deployment.
-
-## Project Goals
-
-Sentinel was developed to explore the engineering principles behind modern observability platforms, including:
-
-- REST API design.
-- Authentication and authorization.
-- Database modeling and migrations.
-- High-volume telemetry ingestion.
-- Time-series aggregation.
-- Distributed tracing.
-- Metric-based alert evaluation.
-- Full-stack application architecture.
-- Containerized development environments.
-
----
-**Sentinel — Unified Application Observability.**
+GitHub: [@Tajammul27](https://github.com/Tajammul27)
