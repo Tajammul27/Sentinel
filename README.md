@@ -116,7 +116,7 @@ Sentinel/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Tajammul27/Sentinel.git
+git clone https://github.com/ShaikTaha27/Sentinel.git
 cd Sentinel
 ```
 
@@ -170,6 +170,6 @@ http://localhost:3000
 
 ## Author
 
-**Tajammul**
+**Taha**
 
-GitHub: [@Tajammul27](https://github.com/Tajammul27)
+GitHub: [@ShaikTaha27](https://github.com/ShaikTaha27)
