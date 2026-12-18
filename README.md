@@ -7,21 +7,18 @@ Sentinel is an observability platform designed to help developers monitor applic
 It brings together logs, metrics, distributed tracing, real-time monitoring, alerting, and incident management in one platform.
 
 ## Screenshots
-
 ### Dashboard
+
 ![Sentinel Dashboard](docs/screenshots/dashboard.png)
 
-### Logs
-![Logs Monitoring](docs/screenshots/logs.png)
+### Alerts
 
-### Metrics
-![Metrics Monitoring](docs/screenshots/metrics.png)
-
-### Distributed Tracing
-![Distributed Tracing](docs/screenshots/traces.png)
+![Alert Monitoring](docs/screenshots/alerts.png)
 
 ### Incident Management
+
 ![Incident Management](docs/screenshots/incidents.png)
+
 
 ## Features
 
