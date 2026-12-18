@@ -8,16 +8,13 @@ It brings together logs, metrics, distributed tracing, real-time monitoring, ale
 
 ## Screenshots
 ### Dashboard
-
-![Sentinel Dashboard](docs/screenshots/dashboard.png)
+![Sentinel Dashboard](docs/screenshots/Dashboard.png)
 
 ### Alerts
-
-![Alert Monitoring](docs/screenshots/alerts.png)
+![Alert Monitoring](docs/screenshots/Alerts.png)
 
 ### Incident Management
-
-![Incident Management](docs/screenshots/incidents.png)
+![Incident Management](docs/screenshots/Incidents.png)
 
 
 ## Features
